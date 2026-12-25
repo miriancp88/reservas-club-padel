@@ -28,7 +28,24 @@ HTML, CSS y JavaScript con Bootstrap en la parte que ve el usuario, PHP en el se
 
 ## Estado actual
 
-**Fase 4A: plan de seguimiento y control.** El proyecto sigue en fase de planificación y todavía no hay código de la aplicación. Ya están hechos el análisis de la necesidad, el diseño y estudio de viabilidad, el plan de ejecución y el plan de seguimiento. El estado de las tareas se ve en el [tablero de seguimiento](https://github.com/users/miriancp88/projects/1).
+**Fase 5B: calendario en JavaScript.** El código de la aplicación está empezando: en la carpeta [`web/`](web/) hay un prototipo estático hecho con Bootstrap 5 (cuatro pantallas) y, dentro de la pantalla de reserva, un calendario programado en JavaScript con datos de prueba. Todavía no hay servidor ni base de datos: eso empieza en la Fase 6 con PHP y MySQL. El estado de las tareas se ve en el [tablero de seguimiento](https://github.com/users/miriancp88/projects/1).
+
+### Cómo van las fases
+
+| Fase | Contenido | Estado |
+|---|---|---|
+| 1 | Elección del ámbito y planteamiento | Documento hecho |
+| 2 | Diseño y viabilidad | Documento hecho |
+| 3 | Planificación de la ejecución | Documento hecho |
+| 4A | Plan de seguimiento y control | Documento, plantillas y tablero hechos; la entrega de vídeo y de enlaces la confirma Mirian |
+| 4B | Prototipo y guía de estilo en Figma | Hecho |
+| 5A | Prototipo estático con Bootstrap | Hecho (`web/`) |
+| 5B | Calendario en JavaScript | Calendario y documento hechos; faltan repetir las pruebas, el vídeo y la entrega |
+| 6 | Servidor y base de datos (PHP y MySQL) | Sin empezar |
+
+## Cómo abrir el prototipo
+
+Descargar la carpeta `web/` y abrir `index.html` con doble clic. No necesita servidor ni internet. El calendario está en `reservar.html`.
 
 ## Documentación
 
@@ -56,7 +73,8 @@ reservas-club-padel/
 ├── README.md        Descripción del proyecto
 ├── .gitignore
 ├── .github/         Plantilla de incidencias
+├── web/             Prototipo con Bootstrap y calendario en JavaScript (index, reservar, clases, login; css/, js/, img/, fonts/)
 └── docs/            Documentación (plan y cronograma, riesgos, permisos, documentación técnica, recursos, decisiones, seguimiento, pruebas, indicadores, cambios, usuarios, requisitos y evidencias)
 ```
 
-El código se añadirá en carpetas nuevas (por ejemplo `src/` y `sql/`) durante el desarrollo y se anotará aquí.
+El código del servidor se añadirá en carpetas nuevas (por ejemplo `src/` y `sql/`) durante el desarrollo y se anotará aquí.
