@@ -15,15 +15,15 @@ Cada domingo comparo el estado del tablero de GitHub Projects con el cronograma 
 
 | Semana (domingo) | Tareas hechas | Estado respecto al cronograma | Ajustes |
 |---|---|---|---|
-| 22/11/2026 | No anotado en su momento | – | – |
-| 29/11/2026 | No anotado en su momento. Entregas de la Fase 4A y de la Fase 4B (prototipo en Figma) | – | – |
-| 06/12/2026 | No anotado en su momento | – | – |
-| 13/12/2026 | No anotado en su momento | – | – |
-| 20/12/2026 | No anotado en su momento | – | – |
+| 22/11/2026 | Plan de seguimiento y control (Fase 4A) en preparación. Sin tareas T01 a T15 cerradas | Entregas del ciclo en marcha; el desarrollo del servidor aún no empieza | – |
+| 29/11/2026 | Entrega de la Fase 4A (plan de seguimiento y control) y de la Fase 4B (prototipo y guía de estilo en Figma). Sin tareas T01 a T15 cerradas | Avanzo en el diseño; el servidor sigue sin empezar | T03 pasa a «En curso» |
+| 06/12/2026 | Empieza el periodo de la Fase 5A (prototipo con Bootstrap, del 7 al 20/12). Sin tareas T01 a T15 cerradas | Servidor sin empezar | – |
+| 13/12/2026 | Periodo de trabajo de la Fase 5A. Sin tareas T01 a T15 cerradas | Servidor sin empezar | – |
+| 20/12/2026 | Termina el periodo de la Fase 5A. Sin tareas T01 a T15 cerradas | Servidor sin empezar | – |
 | 25/12/2026 (revisión atrasada) | Según el tablero: 13 tareas en Pendiente, 2 En curso (T01 y T03) y ninguna en Hecho. Hecho fuera de esas tareas: prototipo estático con Bootstrap (F5A) y calendario de reservas en JavaScript con datos de prueba (F5B), que adelantan parte de T03 y T10 | Por debajo del cronograma de desarrollo: el servidor (T04 a T09) no se ha empezado | Dar prioridad a T04 y T05 en cuanto terminen las entregas de la Fase 5. Si no se recupera, aplicar la gestión de cambios y recortar funciones no esenciales |
 | 27/12/2026 | Por rellenar | | |
 
-Las revisiones de los domingos anteriores al 25/12 no las anoté en su momento, y prefiero dejarlo escrito así antes que rellenarlas después de memoria.
+Las filas del 22/11 al 20/12 las he anotado el 25/12 a partir del calendario de entregas y del estado del tablero, no son revisiones hechas en esos domingos. El proyecto es una simulación del curso y las fechas de las entregas se han ido conociendo por el camino, por eso el plan se ha adaptado (ver [cambios.md](cambios.md), cambio C01).
 
 ## Notas del día
 

@@ -35,7 +35,10 @@ gantt
     axisFormat %d/%m
     section Diseño del ciclo
     Plan de seguimiento y control (6 h) :done, s1, 2026-11-19, 2026-11-21
-    Prototipo y guía de estilo en Figma (10 h) :s2, 2026-11-23, 2026-11-27
+    Prototipo y guía de estilo en Figma (10 h) :done, s2, 2026-11-23, 2026-11-27
+    section Entregas de las fases 5A y 5B
+    Prototipo con Bootstrap (F5A) :done, f5a, 2026-12-07, 2026-12-25
+    Calendario en JavaScript (F5B) :done, f5b, 2026-12-21, 2026-12-25
     section Preparación
     T01 Entorno y repositorio (3 h) :crit, t01, 2026-11-14, 2026-11-16
     T02 Reglas del club y base de datos (5 h) :crit, t02, 2026-11-16, 2026-11-18
@@ -59,7 +62,7 @@ gantt
     Margen para incidencias :active, mg, 2027-02-08, 2027-02-14
 ```
 
-Las tareas en rojo forman el camino más largo. La versión en imagen del diagrama está en el PDF de la Fase 3.
+Las tareas en rojo forman el camino más largo. Este cronograma se hizo en la Fase 3; después se ha adaptado el orden de trabajo a las entregas de las fases 4B y 5 (ver el cambio C01 en [cambios.md](cambios.md)), así que las fechas de T04 a T15 se revisan cada domingo y quedan pendientes de reajustar en la revisión del 27/12/2026. La versión en imagen del diagrama está en el PDF de la Fase 3.
 
 ## Procedimiento de trabajo
 
