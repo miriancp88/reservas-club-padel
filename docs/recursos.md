@@ -22,3 +22,15 @@ Administradora de sistemas, analista y diseñadora, diseñadora de interfaz, adm
 ## Coste
 
 Desembolso real: 0 €. Coste hipotético en un club real: alojamiento (unos 36 USD el primer año), dominio .es (unos 10 € al año desde el segundo) y mantenimiento. Detalle en el PDF de la Fase 3.
+
+## Recursos del prototipo y licencias
+
+| Recurso | Para qué lo uso | Licencia |
+|---|---|---|
+| Bootstrap 5.3.3 | Estructura, componentes y estilos de las pantallas | MIT |
+| Bootstrap Icons 1.11.3 | Iconos de las pantallas y de las redes sociales | MIT |
+| Fuente Inter | Tipografía de la web y de la guía de estilo | SIL Open Font License 1.1 |
+| Ilustraciones de la portada y del carrusel | Imágenes de la pantalla de inicio | Hechas para este proyecto |
+
+Todos los archivos están guardados dentro de la carpeta `web/`, por lo que la web funciona sin conexión.
+
