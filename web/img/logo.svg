@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Logotipo del club de pádel">
+  <rect width="48" height="48" rx="12" fill="#10284A"/>
+  <circle cx="24" cy="24" r="13" fill="#C9DC4B"/>
+  <path d="M13.5 18.5c5 2.5 6.5 8.5 4.5 14.5M34.5 29.5c-5-2.5-6.5-8.5-4.5-14.5" fill="none" stroke="#10284A" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

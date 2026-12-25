@@ -1,0 +1,252 @@
+/* =====================================================================
+   styles.css · Prototipo del club de pádel (Bootstrap 5)
+   Este archivo cambia los colores y la letra de Bootstrap para que
+   coincidan con mi guía de estilo de Figma. Está dividido en 6 partes.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. LETRA (fuente Inter)
+   La fuente está guardada en la carpeta "fonts", así que la web
+   funciona aunque no haya internet.
+   --------------------------------------------------------------------- */
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;                 /* letra normal */
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 500;                 /* letra media (la usan los títulos de Bootstrap) */
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;                 /* letra seminegrita */
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 700;                 /* letra negrita */
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+
+/* ---------------------------------------------------------------------
+   2. VARIABLES DE MI GUÍA DE ESTILO
+   Aquí guardo los colores una sola vez. Si quiero cambiar un color,
+   lo cambio aquí y se cambia en toda la web.
+   --------------------------------------------------------------------- */
+:root {
+  --color-primario: #10284A;     /* azul marino: menú, pie y títulos */
+  --color-secundario: #22A699;   /* verde azulado: reserva confirmada */
+  --color-acento: #C9DC4B;       /* lima: botón destacado */
+  --color-texto: #1F2937;        /* texto principal */
+  --color-gris: #4B5563;         /* texto secundario (gris oscuro para que se lea bien) */
+  --color-fondo: #EEF2F6;        /* fondo de la página */
+  --color-pendiente: #F59E0B;    /* reserva pendiente */
+  --color-cancelada: #DC2626;    /* reserva cancelada y errores */
+
+  /* El verde #22A699 con letra blanca no tiene suficiente contraste (3,0 de 4,5).
+     Para los botones uso esta versión más oscura. */
+  --color-boton: #0B6F66;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. CAMBIAR LAS VARIABLES DE BOOTSTRAP
+   Bootstrap también usa variables (empiezan por --bs-). Si les pongo
+   mis valores, Bootstrap usa mis colores sin tocar sus clases.
+   --------------------------------------------------------------------- */
+:root {
+  --bs-body-font-family: "Inter", Arial, sans-serif;   /* letra de la guía */
+  --bs-body-font-size: 1rem;                           /* párrafo: 16 px */
+  --bs-body-color: var(--color-texto);
+  --bs-body-bg: var(--color-fondo);
+  --bs-secondary-color: var(--color-gris);
+  --bs-border-color: #B8C4D6;          /* bordes un poco más oscuros para que se vean bien */
+
+  --bs-primary: var(--color-primario);
+  --bs-primary-rgb: 16, 40, 74;        /* el mismo azul pero en formato rojo, verde, azul */
+
+  --bs-link-color: var(--color-boton);
+  --bs-link-color-rgb: 11, 111, 102;
+  --bs-link-hover-color: var(--color-primario);
+}
+
+/* Tamaños de los títulos según la guía: H1 = 28 px, H2 = 24 px, H3 = 18 px.
+   Pongo también la versión con clase (.h3) porque en algunas páginas la uso. */
+h1, .h1 { font-size: 1.75rem; font-weight: 700; color: var(--color-primario); }
+h2, .h2 { font-size: 1.5rem;  font-weight: 600; color: var(--color-primario); }
+h3, .h3 { font-size: 1.125rem; font-weight: 600; color: var(--color-primario); }
+
+
+/* ---------------------------------------------------------------------
+   4. BOTONES
+   Solo cambio los colores de los botones de Bootstrap con sus variables.
+   --------------------------------------------------------------------- */
+
+/* Botón principal (.btn-primary): verde oscuro, y azul marino al pasar el ratón */
+.btn-primary {
+  --bs-btn-bg: var(--color-boton);
+  --bs-btn-border-color: var(--color-boton);
+  --bs-btn-hover-bg: var(--color-primario);
+  --bs-btn-hover-border-color: var(--color-primario);
+  --bs-btn-active-bg: var(--color-primario);
+  --bs-btn-active-border-color: var(--color-primario);
+  --bs-btn-disabled-bg: #D1D5DB;                /* botón desactivado: gris */
+  --bs-btn-disabled-border-color: #D1D5DB;
+  --bs-btn-disabled-color: var(--color-gris);
+}
+
+/* Botón con solo borde (.btn-outline-primary): azul marino */
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primario);
+  --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-bg: var(--color-primario);
+  --bs-btn-hover-border-color: var(--color-primario);
+  --bs-btn-active-bg: var(--color-primario);
+}
+
+/* Botón destacado (.btn-warning): lo uso en color lima, como dice la guía */
+.btn-warning {
+  --bs-btn-color: var(--color-primario);
+  --bs-btn-bg: var(--color-acento);
+  --bs-btn-border-color: var(--color-acento);
+  --bs-btn-hover-color: var(--color-primario);
+  --bs-btn-hover-bg: #D8E873;
+  --bs-btn-hover-border-color: #D8E873;
+  --bs-btn-active-color: var(--color-primario);
+  --bs-btn-active-bg: #B9CC3A;
+  --bs-btn-active-border-color: #B9CC3A;
+}
+
+/* Campos de formulario: al hacer clic, el borde se pone verde azulado (guía de estilo) */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 0.25rem rgba(34, 166, 153, 0.25);
+}
+
+/* Casillas y botones de opción marcados: color del botón */
+.form-check-input:checked {
+  background-color: var(--color-boton);
+  border-color: var(--color-boton);
+}
+
+/* Paginación: color de los números y de la página actual */
+.pagination {
+  --bs-pagination-color: var(--color-boton);
+  --bs-pagination-active-bg: var(--color-boton);
+  --bs-pagination-active-border-color: var(--color-boton);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. CLASES PROPIAS (solo las que Bootstrap no tiene)
+   --------------------------------------------------------------------- */
+
+/* Estados de una reserva: cada uno con su color de la guía de estilo.
+   Se usan junto a las clases "badge" de Bootstrap. */
+.estado {
+  border: 2px solid;               /* borde del mismo color que el texto */
+  font-weight: 600;
+}
+.estado-confirmada,
+.disponible {               /* verde */
+  background-color: #D9F2EF;
+  border-color: var(--color-secundario);
+  color: #0F6E66;
+}
+.estado-pendiente,
+.pocas {                /* amarillo */
+  background-color: #FEF1D6;
+  border-color: var(--color-pendiente);
+  color: #92600A;
+}
+.estado-cancelada,
+.completo {                /* rojo */
+  background-color: #FBE0E0;
+  border-color: var(--color-cancelada);
+  color: #991B1B;
+}
+
+/* ---------- Calendario de la pantalla de reserva ----------
+   Los estados (disponible, pocas, completo) usan los mismos colores que los
+   estados de reserva de la guía de estilo, por eso comparten las reglas de arriba. */
+.no-disponible {                   /* gris: no se puede reservar */
+  background-color: #E5E7EB;
+  border-color: #9CA3AF;
+  color: #4B5563;
+}
+
+.calendario {
+  border-collapse: separate;       /* separa las casillas unas de otras */
+  border-spacing: 0.25rem;
+}
+.calendario td {
+  width: 14.28%;                   /* 7 columnas iguales */
+  height: 4rem;
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+.calendario td.dia {
+  border-width: 2px;               /* el color del borde lo da cada estado */
+  border-style: solid;
+  border-radius: 0.5rem;
+}
+.calendario .disponible,
+.calendario .pocas {
+  cursor: pointer;                 /* solo estos días se pueden pulsar */
+}
+.numero {
+  display: block;
+  font-weight: 600;
+}
+.texto-estado {
+  display: block;
+  font-size: 0.7rem;
+}
+.hoy {                             /* día de hoy: borde grueso azul marino */
+  outline: 3px solid var(--color-primario);
+  outline-offset: -3px;
+}
+.resaltado {                       /* ratón encima (lo pone el JavaScript) */
+  background-color: var(--color-acento);
+  color: var(--color-primario);
+}
+.seleccionado {                    /* día elegido. Va después de .resaltado para ganarle */
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  color: white;
+}
+
+/* Carrusel: flechas más estrechas (por defecto ocupan el 15 % y tapan el texto) */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 3rem;
+}
+
+/* Las 3 imágenes del carrusel tienen tamaños distintos. Con la misma altura
+   el carrusel no "salta" al pasar de una diapositiva a otra. */
+.imagen-carrusel {
+  height: 14rem;
+  width: 100%;
+  object-fit: contain;     /* la imagen se ve entera, sin recortarse */
+}
+
+/* ---------------------------------------------------------------------
+   6. ESTILO DIRECTO Y SU EQUIVALENTE EN EL CSS EXTERNO
+   En index.html hay un párrafo con el estilo escrito dentro de la
+   etiqueta (estilo directo o "inline"):
+
+     <p style="font-size: 0.875rem; color: #4B5563;">...</p>
+
+   Lo mismo, pero en el archivo CSS, es esta clase. Es mejor porque se
+   escribe una vez y se puede usar en muchas etiquetas (la uso en
+   reservar.html, clases.html y login.html):
+   --------------------------------------------------------------------- */
+.nota {
+  font-size: 0.875rem;
+  color: #4B5563;
+}

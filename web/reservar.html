@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- Idioma de la página: español -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Esta línea hace que la página se adapte al móvil (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar pista · Club de pádel</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+
+  <!-- 1º Bootstrap, 2º iconos de Bootstrap, 3º nuestro CSS (va el último para poder cambiar Bootstrap) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Enlace oculto que sale al pulsar la tecla Tab: sirve para saltar el menú (accesibilidad) -->
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+  <!-- ==================== MENÚ SUPERIOR ====================
+       Es igual en las 4 páginas. Cuando use PHP, esto será un archivo
+       aparte (menu.php) que se carga con include en cada página. -->
+  <header>
+    <!-- navbar-expand-lg: el menú se ve completo en pantallas grandes y se pliega en el móvil -->
+    <nav class="navbar navbar-expand-lg bg-primary sticky-top" data-bs-theme="dark" aria-label="Menú principal">
+      <div class="container">
+
+        <!-- Logo y nombre -->
+        <a class="navbar-brand fw-bold" href="index.html">
+          <img src="img/logo.svg" width="36" height="36" alt="Logo del club" class="me-2">Club de pádel
+        </a>
+
+        <!-- Botón de las tres rayas (solo se ve en el móvil) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Enlaces del menú -->
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="reservar.html">Reservar</a></li>
+            <li class="nav-item"><a class="nav-link" href="clases.html">Clases</a></li>
+            <!-- Contacto lleva al final de la página, donde está el pie -->
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container py-4">
+
+      <!-- MIGAS DE PAN (breadcrumb): indican dónde está el usuario -->
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Reservar</li>
+        </ol>
+      </nav>
+
+    <h1>Reservar pista</h1>
+    <p class="nota">Elige el día en el calendario y la franja horaria.</p>
+
+    <div class="row g-4">
+
+      <!-- ===== Columna izquierda: calendario ===== -->
+      <div class="col-lg-7">
+
+        <h2 class="h3">1. Elige un día</h2>
+        <p class="nota">Pista 1 · Cubierta · 4 jugadores</p>
+
+        <!-- Controles para cambiar de mes: flecha, desplegable de mes, de año y flecha -->
+        <div class="d-flex gap-2 mb-2">
+          <button type="button" id="boton-anterior" class="btn btn-outline-primary" aria-label="Mes anterior">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <label for="select-mes" class="visually-hidden">Mes</label>
+          <select id="select-mes" class="form-select text-capitalize"></select>
+          <label for="select-anio" class="visually-hidden">Año</label>
+          <select id="select-anio" class="form-select"></select>
+          <button type="button" id="boton-siguiente" class="btn btn-outline-primary" aria-label="Mes siguiente">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- CALENDARIO: el JavaScript (calendario.js) rellena el título y las filas -->
+        <table id="tabla-calendario" class="calendario w-100 text-center mb-2">
+          <thead>
+            <!-- Primera fila: mes y año -->
+            <tr><th colspan="7" id="titulo-mes" class="text-capitalize"></th></tr>
+            <!-- Segunda fila: días de la semana, empezando por el lunes -->
+            <tr>
+              <th scope="col">Lun</th><th scope="col">Mar</th><th scope="col">Mié</th>
+              <th scope="col">Jue</th><th scope="col">Vie</th><th scope="col">Sáb</th><th scope="col">Dom</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-calendario"></tbody>
+        </table>
+
+        <!-- LEYENDA: qué significa cada estado -->
+        <p class="small mb-3">
+          <span class="badge estado disponible">Libre</span> quedan franjas libres ·
+          <span class="badge estado pocas">Pocas</span> queda 1 franja ·
+          <span class="badge estado completo">Lleno</span> todo reservado ·
+          <span class="badge estado no-disponible">✕</span> no disponible ·
+          <span class="badge estado hoy bg-white text-primary">Hoy</span>
+        </p>
+
+        <!-- Aquí aparece el motivo si se pulsa un día que no se puede reservar -->
+        <div id="mensaje" class="alert alert-warning d-none" role="status"></div>
+
+        <!-- Aquí aparecen las franjas del día elegido -->
+        <div id="detalle-dia" class="card card-body">
+          <p class="mb-0">Pulsa un día del calendario para ver sus franjas.</p>
+        </div>
+      </div>
+
+      <!-- ===== Columna derecha: formulario ===== -->
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="h3">2. Datos de la reserva</h2>
+
+            <!-- action="#": todavía no envía los datos a ningún sitio (es un prototipo) -->
+            <form action="#" method="post">
+
+              <!-- Cada campo: un label (texto) unido al input con for/id -->
+              <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input type="date" class="form-control" id="fecha" name="fecha" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="franja" class="form-label">Franja horaria</label>
+                <select class="form-select" id="franja" name="franja" required>
+                  <option value="" selected disabled>Elige una franja</option>
+                  <option>09:00 – 10:30</option>
+                  <option>10:30 – 12:00</option>
+                  <option>18:00 – 19:30</option>
+                  <option>19:30 – 21:00</option>
+                </select>
+              </div>
+
+              <!-- Campo desactivado (disabled): se ve en gris y no se puede escribir -->
+              <div class="mb-3">
+                <label for="pistaElegida" class="form-label">Pista elegida</label>
+                <input type="text" class="form-control" id="pistaElegida" value="Pista 1 · Cubierta" disabled>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="fija" name="fija">
+                <label class="form-check-label" for="fija">Repetir cada semana (horario fijo)</label>
+              </div>
+
+              <!-- BOTONES: uno principal y otro con borde -->
+              <button type="submit" class="btn btn-primary">Reservar</button>
+              <button type="reset" class="btn btn-outline-primary">Limpiar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Tabla con las reservas y sus tres estados ===== -->
+    <h2 class="h3 mt-5">Tus reservas</h2>
+    <!-- table-responsive: en el móvil la tabla se desliza hacia los lados en vez de romper la página -->
+    <div class="table-responsive">
+      <table class="table text-nowrap">
+        <thead>
+          <tr><th scope="col">N.º</th><th scope="col">Pista</th><th scope="col">Día y hora</th><th scope="col">Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">R-001</th><td>Pista 2</td><td>Sáb 5 dic · 10:00</td><td><span class="badge rounded-pill estado estado-confirmada">Confirmada</span></td></tr>
+          <tr><th scope="row">R-002</th><td>Pista 1</td><td>Jue 10 dic · 18:00</td><td><span class="badge rounded-pill estado estado-pendiente">Pendiente</span></td></tr>
+          <tr><th scope="row">R-003</th><td>Pista 3</td><td>Vie 27 nov · 19:30</td><td><span class="badge rounded-pill estado estado-cancelada">Cancelada</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ====================
+       Igual en las 4 páginas. Con PHP será otro include (pie.php). -->
+  <footer class="bg-primary text-white mt-5 pt-5 pb-3" data-bs-theme="dark">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Columna 1: logo y texto -->
+        <div class="col-lg-5">
+          <a class="text-white text-decoration-none fw-bold fs-5" href="index.html">
+            <img src="img/logo.svg" width="40" height="40" alt="Logo del club" class="me-2">Club de pádel
+          </a>
+          <p class="mt-3">Prototipo del Proyecto Intermodular de 2.º de DAW: una web para que un club de pádel gestione las reservas de pistas y las clases.</p>
+        </div>
+
+        <!-- Columna 2: enlaces -->
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-uppercase">Enlaces</h2>
+          <ul class="list-unstyled">
+            <li><a class="link-light" href="index.html">Inicio</a></li>
+            <li><a class="link-light" href="reservar.html">Reservar</a></li>
+            <li><a class="link-light" href="clases.html">Clases</a></li>
+            <li><a class="link-light" href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: contacto y redes sociales (id="contacto" para el enlace del menú) -->
+        <div class="col-12 col-lg-4" id="contacto">
+          <h2 class="h6 text-uppercase">Contacto</h2>
+          <p class="mb-2"><i class="bi bi-envelope" aria-hidden="true"></i> reservas@clubpadel.test</p>
+          <p><i class="bi bi-telephone" aria-hidden="true"></i> 965 000 000</p>
+
+          <!-- Redes sociales: los 4 iconos son de bootstrap-icons y tienen el mismo estilo -->
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <hr>
+      <p class="small mb-0">© 2026 Club de pádel · Proyecto Intermodular de Mirian Cabrera Parra</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript de Bootstrap: lo necesita el menú del móvil -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <!-- Mi JavaScript. El orden importa: primero los datos, luego el calendario
+       y por último los eventos, porque cada archivo usa cosas del anterior. -->
+  <script src="js/datos-prueba.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/delegacion_eventos.js"></script>
+</body>
+</html>

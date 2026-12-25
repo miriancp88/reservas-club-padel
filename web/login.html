@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- Idioma de la página: español -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Esta línea hace que la página se adapte al móvil (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Club de pádel</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+
+  <!-- 1º Bootstrap, 2º iconos de Bootstrap, 3º nuestro CSS (va el último para poder cambiar Bootstrap) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Enlace oculto que sale al pulsar la tecla Tab: sirve para saltar el menú (accesibilidad) -->
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+  <!-- ==================== MENÚ SUPERIOR ====================
+       Es igual en las 4 páginas. Cuando use PHP, esto será un archivo
+       aparte (menu.php) que se carga con include en cada página. -->
+  <header>
+    <!-- navbar-expand-lg: el menú se ve completo en pantallas grandes y se pliega en el móvil -->
+    <nav class="navbar navbar-expand-lg bg-primary sticky-top" data-bs-theme="dark" aria-label="Menú principal">
+      <div class="container">
+
+        <!-- Logo y nombre -->
+        <a class="navbar-brand fw-bold" href="index.html">
+          <img src="img/logo.svg" width="36" height="36" alt="Logo del club" class="me-2">Club de pádel
+        </a>
+
+        <!-- Botón de las tres rayas (solo se ve en el móvil) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Enlaces del menú -->
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="reservar.html">Reservar</a></li>
+            <li class="nav-item"><a class="nav-link" href="clases.html">Clases</a></li>
+            <!-- Contacto lleva al final de la página, donde está el pie -->
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container py-4">
+
+      <!-- MIGAS DE PAN (breadcrumb): indican dónde está el usuario -->
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Iniciar sesión</li>
+        </ol>
+      </nav>
+
+    <h1>Accede a tu cuenta</h1>
+    <p class="nota">Entra para reservar pistas y apuntarte a clases, o crea una cuenta nueva.</p>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- ===== Formulario 1: iniciar sesión ===== -->
+      <div class="col-md-6 col-xl-5">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="h3">Ya tengo cuenta</h2>
+            <form action="#" method="post">
+              <div class="mb-3">
+                <label for="correoEntrar" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="correoEntrar" name="correo" required>
+              </div>
+              <div class="mb-3">
+                <label for="claveEntrar" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="claveEntrar" name="clave" required>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="recordar" name="recordar">
+                <label class="form-check-label" for="recordar">Recordarme en este equipo</label>
+              </div>
+              <button type="submit" class="btn btn-primary">Entrar</button>
+              <a class="ms-2" href="#">¿Has olvidado tu contraseña?</a>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Formulario 2: crear cuenta ===== -->
+      <div class="col-md-6 col-xl-5">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="h3">Quiero crear una cuenta</h2>
+            <form action="#" method="post">
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre y apellidos</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" required>
+              </div>
+              <div class="mb-3">
+                <label for="correoRegistro" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="correoRegistro" name="correo" required>
+              </div>
+              <div class="mb-3">
+                <label for="claveRegistro" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="claveRegistro" name="clave" aria-describedby="ayudaClave" required>
+                <!-- form-text: texto pequeño de ayuda debajo del campo -->
+                <div id="ayudaClave" class="form-text">Mínimo 8 caracteres.</div>
+              </div>
+              <div class="mb-3">
+                <label for="nivelRegistro" class="form-label">Tu nivel de juego</label>
+                <select class="form-select" id="nivelRegistro" name="nivel">
+                  <option>Inicio</option>
+                  <option>Medio</option>
+                  <option>Avanzado</option>
+                </select>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="acepto" name="acepto" required>
+                <label class="form-check-label" for="acepto">Acepto las condiciones de uso</label>
+              </div>
+              <button type="submit" class="btn btn-outline-primary">Crear cuenta</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ====================
+       Igual en las 4 páginas. Con PHP será otro include (pie.php). -->
+  <footer class="bg-primary text-white mt-5 pt-5 pb-3" data-bs-theme="dark">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Columna 1: logo y texto -->
+        <div class="col-lg-5">
+          <a class="text-white text-decoration-none fw-bold fs-5" href="index.html">
+            <img src="img/logo.svg" width="40" height="40" alt="Logo del club" class="me-2">Club de pádel
+          </a>
+          <p class="mt-3">Prototipo del Proyecto Intermodular de 2.º de DAW: una web para que un club de pádel gestione las reservas de pistas y las clases.</p>
+        </div>
+
+        <!-- Columna 2: enlaces -->
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-uppercase">Enlaces</h2>
+          <ul class="list-unstyled">
+            <li><a class="link-light" href="index.html">Inicio</a></li>
+            <li><a class="link-light" href="reservar.html">Reservar</a></li>
+            <li><a class="link-light" href="clases.html">Clases</a></li>
+            <li><a class="link-light" href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: contacto y redes sociales (id="contacto" para el enlace del menú) -->
+        <div class="col-12 col-lg-4" id="contacto">
+          <h2 class="h6 text-uppercase">Contacto</h2>
+          <p class="mb-2"><i class="bi bi-envelope" aria-hidden="true"></i> reservas@clubpadel.test</p>
+          <p><i class="bi bi-telephone" aria-hidden="true"></i> 965 000 000</p>
+
+          <!-- Redes sociales: los 4 iconos son de bootstrap-icons y tienen el mismo estilo -->
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <hr>
+      <p class="small mb-0">© 2026 Club de pádel · Proyecto Intermodular de Mirian Cabrera Parra</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript de Bootstrap: lo necesitan el carrusel y el menú del móvil -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

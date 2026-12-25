@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!-- Idioma de la página: español -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Esta línea hace que la página se adapte al móvil (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Club de pádel</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+
+  <!-- 1º Bootstrap, 2º iconos de Bootstrap, 3º nuestro CSS (va el último para poder cambiar Bootstrap) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Enlace oculto que sale al pulsar la tecla Tab: sirve para saltar el menú (accesibilidad) -->
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+  <!-- ==================== MENÚ SUPERIOR ====================
+       Es igual en las 4 páginas. Cuando use PHP, esto será un archivo
+       aparte (menu.php) que se carga con include en cada página. -->
+  <header>
+    <!-- navbar-expand-lg: el menú se ve completo en pantallas grandes y se pliega en el móvil -->
+    <nav class="navbar navbar-expand-lg bg-primary sticky-top" data-bs-theme="dark" aria-label="Menú principal">
+      <div class="container">
+
+        <!-- Logo y nombre -->
+        <a class="navbar-brand fw-bold" href="index.html">
+          <img src="img/logo.svg" width="36" height="36" alt="Logo del club" class="me-2">Club de pádel
+        </a>
+
+        <!-- Botón de las tres rayas (solo se ve en el móvil) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Enlaces del menú -->
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="reservar.html">Reservar</a></li>
+            <li class="nav-item"><a class="nav-link" href="clases.html">Clases</a></li>
+            <!-- Contacto lleva al final de la página, donde está el pie -->
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== 1. PORTADA: qué es y llamadas a la acción (botones) ========== -->
+    <section class="bg-primary text-white py-5">
+      <div class="container">
+        <!-- row + col: en el móvil una columna debajo de otra, en pantalla grande (lg) dos columnas -->
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h1 class="text-white">Reserva tu pista de pádel sin llamadas ni esperas</h1>
+            <p class="lead">Mira qué pistas están libres, reserva en pocos pasos y apúntate a clases de tu nivel. Todo desde el móvil o el ordenador.</p>
+            <a class="btn btn-warning btn-lg" href="reservar.html">Reservar una pista</a>
+            <a class="btn btn-outline-light btn-lg" href="clases.html">Ver clases</a>
+          </div>
+          <div class="col-lg-6">
+            <!-- img-fluid: la imagen nunca se sale de su columna -->
+            <img src="img/pista.png" class="img-fluid" alt="Pista de pádel vista desde arriba con una pelota y una pala">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. QUÉ ES EL PROYECTO, PARA QUÉ SIRVE Y PARA QUIÉN ES ========== -->
+    <section class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2>¿Qué es este proyecto?</h2>
+          <p>Es una aplicación web para que un club de pádel gestione sus reservas <strong>de forma autónoma</strong>. Cada persona reserva su pista o su clase sin llamar ni escribir al club, y el sistema impide que dos reservas coincidan.</p>
+          <p>Sirve para acabar con los errores, las dobles reservas y el tiempo perdido que provoca organizarlo todo por teléfono y mensajes.</p>
+        </div>
+        <div class="col-lg-6">
+          <h2>¿Para quién es?</h2>
+          <!-- Tres tarjetas (cards) con los tres tipos de usuario -->
+          <div class="row g-3">
+            <div class="col-sm-4">
+              <div class="card h-100 text-center">
+                <div class="card-body">
+                  <i class="bi bi-person-fill fs-2" aria-hidden="true"></i>
+                  <h3 class="h5">Jugadores</h3>
+                  <p class="card-text small">Reservan pistas y se apuntan a clases.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="card h-100 text-center">
+                <div class="card-body">
+                  <i class="bi bi-gear-fill fs-2" aria-hidden="true"></i>
+                  <h3 class="h5">Coordinación</h3>
+                  <p class="card-text small">Gestiona pistas, horarios y reglas.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="card h-100 text-center">
+                <div class="card-body">
+                  <i class="bi bi-mortarboard-fill fs-2" aria-hidden="true"></i>
+                  <h3 class="h5">Profesorado</h3>
+                  <p class="card-text small">Consulta sus clases y alumnos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. CARRUSEL: qué se puede hacer ==========
+         Un carrusel es una zona con varias diapositivas (carousel-item).
+         La primera lleva la clase "active" para que se vea al cargar. -->
+    <section class="container pb-5">
+      <h2>¿Qué se puede hacer?</h2>
+      <div id="carrusel" class="carousel slide">
+
+        <!-- Puntos de abajo para cambiar de diapositiva -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carrusel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+          <button type="button" data-bs-target="#carrusel" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+          <button type="button" data-bs-target="#carrusel" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+        </div>
+
+        <div class="carousel-inner rounded bg-primary text-white">
+
+          <!-- Diapositiva 1 -->
+          <div class="carousel-item active">
+            <div class="row align-items-center px-5 pt-4 pb-5">
+              <div class="col-md-6">
+                <h3 class="text-white">Reserva en segundos</h3>
+                <p>Elige pista, día y franja horaria. Si el hueco está libre, la reserva se confirma al momento.</p>
+                <a class="btn btn-warning" href="reservar.html">Reservar ahora</a>
+              </div>
+              <div class="col-md-6">
+                <img src="img/reservas.png" class="img-fluid imagen-carrusel" alt="Calendario con un día de reserva marcado">
+              </div>
+            </div>
+          </div>
+
+          <!-- Diapositiva 2 -->
+          <div class="carousel-item">
+            <div class="row align-items-center px-5 pt-4 pb-5">
+              <div class="col-md-6">
+                <h3 class="text-white">Clases para tu nivel</h3>
+                <p>Mira las clases con su día, hora, profesor y plazas libres. Apúntate o date de baja cuando quieras.</p>
+                <a class="btn btn-warning" href="clases.html">Ver las clases</a>
+              </div>
+              <div class="col-md-6">
+                <img src="img/clases.png" class="img-fluid imagen-carrusel" alt="Tres escalones con los niveles inicio, medio y avanzado">
+              </div>
+            </div>
+          </div>
+
+          <!-- Diapositiva 3 -->
+          <div class="carousel-item">
+            <div class="row align-items-center px-5 pt-4 pb-5">
+              <div class="col-md-6">
+                <h3 class="text-white">Horarios fijos</h3>
+                <p>Si juegas siempre el mismo día, tu pista queda fija cada semana. Si un día no puedes, cancelas solo esa sesión.</p>
+                <a class="btn btn-warning" href="login.html">Crear mi cuenta</a>
+              </div>
+              <div class="col-md-6">
+                <img src="img/horarios.png" class="img-fluid imagen-carrusel" alt="Reloj y semana con un horario fijo repetido">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flechas anterior / siguiente -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 4. FUNCIONES: tarjetas (cards) ==========
+         col-sm-6 = 2 por fila en tablet; col-lg-3 = 4 por fila en ordenador -->
+    <section class="container pb-5">
+      <h2>Lo que encontrarás</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="bi bi-calendar-check fs-2" aria-hidden="true"></i>
+              <h3 class="h5">Reserva de pistas</h3>
+              <p class="card-text">Consulta los huecos libres, reserva, cambia o cancela dentro del plazo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="bi bi-people fs-2" aria-hidden="true"></i>
+              <h3 class="h5">Clases por nivel</h3>
+              <p class="card-text">Inscripción y baja con control de aforo: no hay más alumnos que plazas.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="bi bi-arrow-repeat fs-2" aria-hidden="true"></i>
+              <h3 class="h5">Horarios fijos</h3>
+              <p class="card-text">Reserva semanal fija para grupos, pudiendo cancelar una sola sesión.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="bi bi-clock-history fs-2" aria-hidden="true"></i>
+              <h3 class="h5">Historial</h3>
+              <p class="card-text">Tus reservas pasadas y futuras con su estado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTILO DIRECTO
+           Este párrafo tiene el estilo escrito dentro de la etiqueta (atributo style).
+           Su EQUIVALENTE en el CSS externo es la clase .nota de css/styles.css,
+           que se usa en reservar.html. -->
+      <p class="mt-4 mb-0" style="font-size: 0.875rem; color: #4B5563;">Horario del club: todos los días de 9:00 a 21:00.</p>
+    </section>
+
+    <!-- ========== 5. LLAMADA A LA ACCIÓN FINAL ========== -->
+    <section class="container">
+      <div class="bg-primary text-white text-center rounded p-4 p-md-5">
+        <h2 class="text-white">¿Listo para tu próxima partida?</h2>
+        <p class="lead">Crea tu cuenta o entra para reservar tu pista.</p>
+        <a class="btn btn-warning btn-lg" href="login.html">Crear cuenta</a>
+        <a class="btn btn-outline-light btn-lg" href="reservar.html">Ver pistas libres</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ====================
+       Igual en las 4 páginas. Con PHP será otro include (pie.php). -->
+  <footer class="bg-primary text-white mt-5 pt-5 pb-3" data-bs-theme="dark">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Columna 1: logo y texto -->
+        <div class="col-lg-5">
+          <a class="text-white text-decoration-none fw-bold fs-5" href="index.html">
+            <img src="img/logo.svg" width="40" height="40" alt="Logo del club" class="me-2">Club de pádel
+          </a>
+          <p class="mt-3">Prototipo del Proyecto Intermodular de 2.º de DAW: una web para que un club de pádel gestione las reservas de pistas y las clases.</p>
+        </div>
+
+        <!-- Columna 2: enlaces -->
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-uppercase">Enlaces</h2>
+          <ul class="list-unstyled">
+            <li><a class="link-light" href="index.html">Inicio</a></li>
+            <li><a class="link-light" href="reservar.html">Reservar</a></li>
+            <li><a class="link-light" href="clases.html">Clases</a></li>
+            <li><a class="link-light" href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: contacto y redes sociales (id="contacto" para el enlace del menú) -->
+        <div class="col-12 col-lg-4" id="contacto">
+          <h2 class="h6 text-uppercase">Contacto</h2>
+          <p class="mb-2"><i class="bi bi-envelope" aria-hidden="true"></i> reservas@clubpadel.test</p>
+          <p><i class="bi bi-telephone" aria-hidden="true"></i> 965 000 000</p>
+
+          <!-- Redes sociales: los 4 iconos son de bootstrap-icons y tienen el mismo estilo -->
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-light rounded-circle" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <hr>
+      <p class="small mb-0">© 2026 Club de pádel · Proyecto Intermodular de Mirian Cabrera Parra</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript de Bootstrap: lo necesitan el carrusel y el menú del móvil -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
